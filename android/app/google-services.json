@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "398183321627",
+    "project_id": "socialcrypto-5922f",
+    "storage_bucket": "socialcrypto-5922f.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:398183321627:android:4798263f0692cfbba268be",
+        "android_client_info": {
+          "package_name": "com.socialcrypto"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "398183321627-q6e5ph95fpnm4miq8v7cqclbvlmlh1o9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.socialcrypto",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "398183321627-rmuj36q1ts4h6cbrns11sve1cdagrju5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyChvozXwecbxIX_tSW2xvEI-G7eu25cGwY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "398183321627-rmuj36q1ts4h6cbrns11sve1cdagrju5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
