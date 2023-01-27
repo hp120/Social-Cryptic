@@ -1,65 +1,78 @@
-import { View, Image, Text, TextInput, StyleSheet, TouchableOpacity, ImageBackground, ScrollView } from 'react-native';
-import { Colors } from './Colors';
 import React, { Component } from 'react';
+import { View, Image, Text, TextInput, StyleSheet, TouchableOpacity, ScrollView, ImageBackground, Alert, Keyboard } from 'react-native';
+import firestore from '@react-native-firebase/firestore';
 
-export default class Signup extends Component {
+import { Colors } from '../../constants/Colors';
+import { Collection } from '../../constants/global';
+
+export default class Login extends Component {
     state = {
         username: '',
-        email: '',
         password: '',
         usernameError: '',
         usernameFocus: false,
-        emailError: '',
-        emailFocus: false,
-        passwordError: '',  
+        passwordError: '',
         passwordFocus: false,
         isValid: false,
     };
 
-    validate = () => {
-        this.setState({
-            usernameError: '',
-            emailError: '',
-            passwordError: '',
-        });
+    onLoginClick = () => {
+        Keyboard.dismiss();
+        let isValid = true;
 
         var username = this.state.username;
-        var email = this.state.email;
         var password = this.state.password;
 
         if (!username) {
             this.setState({ usernameError: 'Please enter the Username.' });
+            isValid = false;
         }
 
-        var regex = /^\w+([\.-]?\w+)@\w+([\.-]?\w+)(\.\w{2,3})+$/;
-        if (!regex.test(email.trim())) {
-            this.setState({ emailError: 'Please enter a valid E-mail.' });
-        }
-
-        if (!email) {
-            this.setState({ emailError: 'Please enter the Email' });
-        }
         if (password.length < 8) {
             this.setState({
                 passwordError: 'Password must be greater 8 or more characters.',
             });
+            isValid = false;
         }
 
         if (!password) {
             this.setState({ passwordError: 'Please enter the Password.' });
+            isValid = false;
         }
-        
+
+        if (isValid) {
+            this.setState({
+                usernameError: '',
+                passwordError: '',
+            });
+            this.onLogin(username, password);
+        }
     };
+
+    async onLogin(username, password) {
+        let users = await firestore()
+            .collection(Collection.Users)
+            .where('username', '==', username)
+            .where('password', '==', password)
+            .get();
+        if (!users.empty) {
+            let user = users.docs[0].data();
+            this.props.actions.userLoginSuccess(user);
+        } else {
+            Alert.alert("Message", "Invalid username or password!");
+        }
+    }
+
     render() {
         return (
             <ImageBackground
-                source={require('../SocialCrypto/assets/Signup.jpeg')}
+                source={require('../../images/Login.png')}
                 style={{ width: '100%', height: '100%' }}>
                 <ScrollView
                     contentContainerStyle={styles.mainview}
                     keyboardShouldPersistTaps="always">
                     <View>
-                        <Text style={styles.maintext}>SIGNUP</Text>
+                        <Text style={styles.maintext}>LOGIN</Text>
                     </View>
 
                     <View
@@ -100,39 +113,6 @@ export default class Signup extends Component {
                         style={[
                             styles.subview,
                             {
-                                borderColor: this.state.emailError
-                                    ? Colors.red
-                                    : this.state.emailFocus
-                                        ? Colors.border
-                                        : Colors.input,
-                            },
-                        ]}>
-                        <Image
-                            style={[
-                                styles.imageview,
-                            ]}
-                            source={{
-                                uri: 'https://cdn-icons-png.flaticon.com/512/561/561127.png',
-                            }}></Image>
-                        <TextInput
-                            style={styles.input}
-                            placeholder="Email"
-                            placeholderTextColor={Colors.grey}
-                            keyboardType="email-address"
-                            onChangeText={text => this.setState({ email: text, emailError: '' })}
-                            onFocus={() => this.setState({ emailFocus: true })}
-                            onBlur={() => this.setState({ emailFocus: false })}
-                        />
-                    </View>
-                    {this.state.emailError ? (
-                        <Text style={styles.ErrorMessage}>{this.state.emailError}</Text>
-                    ) : null}
-
-
-                    <View
-                        style={[
-                            styles.subview,
-                            {
                                 borderColor: this.state.passwordError
                                     ? Colors.red
                                     : this.state.passwordFocus
@@ -149,7 +129,7 @@ export default class Signup extends Component {
                             }}></Image>
                         <TextInput
                             style={styles.input}
-                            placeholder=" Create Password"
+                            placeholder="Password"
                             placeholderTextColor={Colors.grey}
                             secureTextEntry={true}
                             onChangeText={text =>
@@ -165,17 +145,17 @@ export default class Signup extends Component {
                     ) : null}
 
                     <Text style={styles.text}>
-                        Already have an account?{' '}
+                        Don't have an account?{' '}
                         <Text
                             style={styles.redirectext}
-                            onPress={() => this.props.navigation.navigate('Login')}>
-                            Login
+                            onPress={() => this.props.navigation.navigate('SignUp')}>
+                            Signup
                         </Text>
                     </Text>
 
-                    <TouchableOpacity onPress={this.validate}>
+                    <TouchableOpacity onPress={this.onLoginClick}>
                         <View style={styles.touchableview}>
-                            <Text style={styles.touchabletext}>SIGNUP</Text>
+                            <Text style={styles.touchabletext}>LOGIN</Text>
                         </View>
                     </TouchableOpacity>
                 </ScrollView>
@@ -185,14 +165,14 @@ export default class Signup extends Component {
 }
 const styles = StyleSheet.create({
     mainview: {
-        flex: 1,
+        flexGrow: 1,
         alignItems: 'center',
         justifyContent: 'center',
-        marginTop: 60,
+        marginTop: 40,
     },
     input: {
         height: 40,
-        width: '65%',
+        width: '80%',
         marginLeft: 16,
         color: Colors.white,
         fontWeight: 'bold',
@@ -204,12 +184,13 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         margin: 15,
         width: '65%',
-        marginBottom: 15,
+        marginBottom: 10,
         fontSize: 16,
         borderRadius: 15,
         backgroundColor: Colors.input,
         borderWidth: 2,
         borderColor: Colors.input,
+        marginTop: 25
     },
 
     maintext: {
@@ -229,13 +210,13 @@ const styles = StyleSheet.create({
         height: 20,
         width: 20,
         marginLeft: 20,
-        backgroundColor: 'input',
+        backgroundColor: Colors.input,
         tintColor: Colors.white,
     },
     touchableview: {
         width: '30%',
         height: 50,
-        marginTop: 45,
+        marginTop: 40,
         backgroundColor: Colors.button,
         alignSelf: 'center',
         borderRadius: 15,
@@ -253,7 +234,7 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         marginHorizontal: 25,
         fontSize: 12,
-        marginBottom: 5,
+        marginBottom: 10,
     },
     text: {
         color: Colors.white,

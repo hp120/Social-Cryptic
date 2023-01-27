@@ -1,24 +1,25 @@
-import * as React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-import Login from './Login';
-import Signup from './Signup';
-import Home from './Home';
-
-const Stack = createNativeStackNavigator();
+import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 
 export default function App() {
   return (
-    <NavigationContainer>
-      <Stack.Navigator initialRouteName='Signup'
-      screenOptions={{
-        headerShown: false
-      }}>
-      <Stack.Screen name="Signup" component={Signup}/>
-        <Stack.Screen name="Login" component={Login}/>
-        <Stack.Screen name="Home" component={Home}/>
-      </Stack.Navigator>
-    </NavigationContainer>
+    <View style={styles.content}>
+      <Text style={styles.text}>
+        Hello World
+      </Text>
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  content: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  text: {
+    fontSize: 30,
+    color: '#000000'
+  }
+})

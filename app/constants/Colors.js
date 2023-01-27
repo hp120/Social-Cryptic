@@ -7,4 +7,4 @@ export const Colors = {
     input: '#262C37', //textinput background
     border: '#4ec3e0', //border common color
     button: '#20B1DF',
-  };
+};
