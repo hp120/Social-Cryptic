@@ -1,53 +1,153 @@
 import React, { Component } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Image, Text, StyleSheet, ScrollView } from 'react-native';
 import { Colors } from '../constants/Colors';
+import Icon from 'react-native-vector-icons/Ionicons/';
+import Iconn from 'react-native-vector-icons/EvilIcons';
 
-class Home extends Component {
-
-    onLogout = () => {
-        this.props.actions.userLogout();
-    }
-
+export default class Home extends Component {
     render() {
         return (
-            <View style={styles.content}>
-                <Text style={styles.text}>Welcome {this.props.user.user?.username}</Text>
-                <TouchableOpacity onPress={this.onLogout}>
-                    <View style={styles.touchableview}>
-                        <Text style={styles.touchabletext}>Log out</Text>
-                    </View>
-                </TouchableOpacity>
-            </View>
-        );
+            <ScrollView style={styles.mainview}>
+
+                <Image style={styles.imagetop}
+                    source={require('./assets/home_top.png')}>
+                </Image>
+                <Text style={styles.hellotext}>
+                    Hello
+                </Text>
+                <Text style={styles.usertext}>
+                    Enola!
+                </Text>
+
+                {/* post1 */}
+                <View style={styles.postview}>
+                    <Image style={styles.postimage}
+                        source={require('./assets/post1.jpg')}>
+                    </Image>
+                </View>
+
+                <View style={styles.containerview}>
+                    <Image style={styles.profileimage}
+                        source={require('./assets/profile1.jpg')}>
+                    </Image>
+                    <Text style={styles.nametext}>
+                        Ben den Engelsen{"\n"}
+                        32m ago
+                    </Text>
+                    <Icon name="ios-heart-outline" style={styles.likeicon} size={30} />
+                    <Iconn name="comment" style={styles.commenticon} size={30} />
+                </View>
+
+                {/* post2 */}
+                <View style={styles.postview}>
+                    <Image style={styles.postimage}
+                        source={require('./assets/post2.jpg')}>
+                    </Image>
+                </View>
+
+                <View style={styles.containerview}>
+                    <Image style={styles.profileimage}
+                        source={require('./assets/profile2.jpg')}>
+                    </Image>
+                    <Text style={styles.nametext}>
+                        Brooks Leibee{"\n"}
+                        45m ago
+                    </Text>
+                    <Icon name="ios-heart-outline" style={styles.likeicon} size={30} />
+                    <Iconn name="comment" style={styles.commenticon} size={30} />
+                </View>
+
+                {/* post3 */}
+                <View style={styles.postview}>
+                    <Image style={styles.postimage}
+                        source={require('./assets/post3.jpg')}>
+                    </Image>
+                </View>
+
+                <View style={styles.containerview}>
+                    <Image style={styles.profileimage}
+                        source={require('./assets/profile3.jpg')}>
+                    </Image>
+                    <Text style={styles.nametext}>
+                        Ayo Ogunseinde{"\n"}
+                        1h ago
+                    </Text>
+                    <Icon name="ios-heart-outline" style={styles.likeicon} size={30} />
+                    <Iconn name="comment" style={styles.commenticon} size={30} />
+                </View>
+
+            </ScrollView>
+        )
     }
 }
-
 const styles = StyleSheet.create({
-    content: {
+    mainview: {
         flex: 1,
-        alignItems: 'center',
-        justifyContent: 'center',
+        backgroundColor: Colors.primary,
     },
-    text: {
-        fontSize: 28,
-        color: '#000000'
+    imagetop: {
+        resizeMode: 'contain',
+        height: 40,
+        width: 90,
     },
-    touchableview: {
-        width: '30%',
-        height: 50,
-        marginTop: 40,
-        backgroundColor: Colors.button,
-        alignSelf: 'center',
-        borderRadius: 15,
-        marginBottom: 20,
-    },
-    touchabletext: {
-        margin: 13,
+    hellotext: {
         fontSize: 20,
-        fontWeight: 'bold',
-        textAlign: 'center',
+        marginTop: 3,
+        marginLeft: 25,
+        color: Colors.white
+    },
+    usertext: {
+        fontSize: 20,
+        marginLeft: 55,
+        color: Colors.white
+    },
+    postview: {
+        alignItems: 'center',
+    },
+    postimage: {
+        height: 333,
+        width: 306,
+        marginTop: 20,
+        borderTopLeftRadius: 25,
+        borderTopRightRadius: 25,
+    },
+    containerview: {
+        alignSelf: "center",
+        flexDirection: 'row',
+        backgroundColor: Colors.container,
+        height: 72,
+        width: 306,
+        borderBottomLeftRadius: 20,
+        borderBottomRightRadius: 20,
+        opacity: 0.7,
+
+    },
+    container: {
+        height: 72,
+        width: 306
+    },
+    likeicon: {
+        marginLeft: 270,
+        position: 'absolute',
+        marginTop: 1,
+        color: Colors.white
+    },
+    commenticon: {
+        marginLeft: 270,
+        position: 'absolute',
+        marginTop: 40,
+        color: Colors.white
+    },
+    profileimage: {
+        height: 57,
+        width: 57,
+        alignSelf: 'center',
+        marginLeft: 10,
+        borderRadius: 40
+    },
+    nametext: {
+        marginTop: 17,
+        marginLeft: 10,
         color: Colors.white,
     },
-});
-
-export default Home;
+})
