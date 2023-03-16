@@ -10,7 +10,7 @@ export default class Home extends Component {
             <ScrollView style={styles.mainview}>
 
                 <Image style={styles.imagetop}
-                    source={require('./assets/home_top.png')}>
+                    source={require('../images/home_top.png')}>
                 </Image>
                 <Text style={styles.hellotext}>
                     Hello
@@ -22,13 +22,13 @@ export default class Home extends Component {
                 {/* post1 */}
                 <View style={styles.postview}>
                     <Image style={styles.postimage}
-                        source={require('./assets/post1.jpg')}>
+                        source={require('../images/post1.jpg')}>
                     </Image>
                 </View>
 
                 <View style={styles.containerview}>
                     <Image style={styles.profileimage}
-                        source={require('./assets/profile1.jpg')}>
+                        source={require('../images/profile1.jpg')}>
                     </Image>
                     <Text style={styles.nametext}>
                         Ben den Engelsen{"\n"}
@@ -41,13 +41,13 @@ export default class Home extends Component {
                 {/* post2 */}
                 <View style={styles.postview}>
                     <Image style={styles.postimage}
-                        source={require('./assets/post2.jpg')}>
+                        source={require('../images/post2.jpg')}>
                     </Image>
                 </View>
 
                 <View style={styles.containerview}>
                     <Image style={styles.profileimage}
-                        source={require('./assets/profile2.jpg')}>
+                        source={require('../images/profile2.jpg')}>
                     </Image>
                     <Text style={styles.nametext}>
                         Brooks Leibee{"\n"}
@@ -60,13 +60,13 @@ export default class Home extends Component {
                 {/* post3 */}
                 <View style={styles.postview}>
                     <Image style={styles.postimage}
-                        source={require('./assets/post3.jpg')}>
+                        source={require('../images/post3.jpg')}>
                     </Image>
                 </View>
 
                 <View style={styles.containerview}>
                     <Image style={styles.profileimage}
-                        source={require('./assets/profile3.jpg')}>
+                        source={require('../images/profile3.jpg')}>
                     </Image>
                     <Text style={styles.nametext}>
                         Ayo Ogunseinde{"\n"}

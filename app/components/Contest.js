@@ -15,7 +15,7 @@ export default class Contest extends Component {
 
                 <View style={styles.contestview}>
                     <Image style={styles.contestimage}
-                        source={require('./assets/contest.png')}>
+                        source={require('../../images/contest.png')}>
                     </Image>
                 </View>
                 <View style={styles.containerview}>
