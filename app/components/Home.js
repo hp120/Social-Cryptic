@@ -34,8 +34,14 @@ export default class Home extends Component {
                         Ben den Engelsen{"\n"}
                         32m ago
                     </Text>
-                    <Icon name="ios-heart-outline" style={styles.likeicon} size={30} />
-                    <Iconn name="comment" style={styles.commenticon} size={30} />
+                    <View style={{ flex: 1, marginRight: 5 }}>
+                        <View style={styles.likeview}>
+                            <Icon name="ios-heart-outline" style={styles.likeicon} size={30} />
+                        </View>
+                        <View style={styles.commentview}>
+                            <Iconn name="comment" style={styles.commenticon} size={30} />
+                        </View>
+                    </View>
                 </View>
 
                 {/* post2 */}
@@ -53,8 +59,14 @@ export default class Home extends Component {
                         Brooks Leibee{"\n"}
                         45m ago
                     </Text>
-                    <Icon name="ios-heart-outline" style={styles.likeicon} size={30} />
-                    <Iconn name="comment" style={styles.commenticon} size={30} />
+                    <View style={{ flex: 1, marginRight: 5 }}>
+                        <View style={styles.likeview}>
+                            <Icon name="ios-heart-outline" style={styles.likeicon} size={30} />
+                        </View>
+                        <View style={styles.commentview}>
+                            <Iconn name="comment" style={styles.commenticon} size={30} />
+                        </View>
+                    </View>
                 </View>
 
                 {/* post3 */}
@@ -72,10 +84,15 @@ export default class Home extends Component {
                         Ayo Ogunseinde{"\n"}
                         1h ago
                     </Text>
-                    <Icon name="ios-heart-outline" style={styles.likeicon} size={30} />
-                    <Iconn name="comment" style={styles.commenticon} size={30} />
+                    <View style={{ flex: 1, marginRight: 5 }}>
+                        <View style={styles.likeview}>
+                            <Icon name="ios-heart-outline" style={styles.likeicon} size={30} />
+                        </View>
+                        <View style={styles.commentview}>
+                            <Iconn name="comment" style={styles.commenticon} size={30} />
+                        </View>
+                    </View>
                 </View>
-
             </ScrollView>
         )
     }
@@ -106,7 +123,7 @@ const styles = StyleSheet.create({
     },
     postimage: {
         height: 333,
-        width: 306,
+        width: "85%",
         marginTop: 20,
         borderTopLeftRadius: 25,
         borderTopRightRadius: 25,
@@ -116,7 +133,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         backgroundColor: Colors.container,
         height: 72,
-        width: 306,
+        width: "85%",
         borderBottomLeftRadius: 20,
         borderBottomRightRadius: 20,
         opacity: 0.7,
@@ -124,19 +141,25 @@ const styles = StyleSheet.create({
     },
     container: {
         height: 72,
-        width: 306
+        width: "85%",
+    },
+    likeview: {
+        flexDirection: 'row',
+        flex: 1,
+        justifyContent: 'flex-end',
+    },
+    commentview: {
+        flexDirection: 'row',
+        flex: 1,
+        justifyContent: 'flex-end',
     },
     likeicon: {
-        marginLeft: 270,
         position: 'absolute',
-        marginTop: 1,
-        color: Colors.white
+        color: Colors.white,
     },
     commenticon: {
-        marginLeft: 270,
         position: 'absolute',
-        marginTop: 40,
-        color: Colors.white
+        color: Colors.white,
     },
     profileimage: {
         height: 57,

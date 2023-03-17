@@ -15,7 +15,7 @@ export default class Contest extends Component {
 
                 <View style={styles.contestview}>
                     <Image style={styles.contestimage}
-                        source={require('../../images/contest.png')}>
+                        source={require('../images/contest.png')}>
                     </Image>
                 </View>
                 <View style={styles.containerview}>
@@ -60,12 +60,13 @@ const styles = StyleSheet.create({
     },
     contestimage: {
         marginTop: 20,
+        width:'85%',
     },
     containerview: {
         alignSelf: "center",
         backgroundColor: Colors.container,
         height: 190,
-        width: 306,
+        width:'85%',
         borderBottomLeftRadius: 20,
         borderBottomRightRadius: 20,
         opacity: 0.7,
@@ -74,7 +75,7 @@ const styles = StyleSheet.create({
     },
     input: {
         height: 50,
-        width: 250,
+        width: "80%",
         backgroundColor: Colors.input,
         borderRadius: 15,
         fontSize: 14,
@@ -87,7 +88,7 @@ const styles = StyleSheet.create({
     enter: {
         backgroundColor:Colors.border,
         height:40,
-        width:80,
+        width:"30%",
         borderRadius:10,
         marginTop:10,
         justifyContent:'center'

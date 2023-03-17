@@ -17,7 +17,7 @@ export default class Home extends Component {
             My Profile
           </Text>
           <Image style={styles.profileimage}
-            source={require('../../images/profile3.jpg')}>
+            source={require('../images/profile3.jpg')}>
           </Image>
           <Text style={styles.nametext}>
             James Smith
@@ -48,28 +48,28 @@ export default class Home extends Component {
 
         <View style={styles.postsview}>
           <Image style={styles.postimage}
-            source={require('../../images/pic1.jpg')}>
+            source={require('../images/pic1.jpg')}>
           </Image>
           <Image style={styles.postimage}
-            source={require('../../images/pic2.jpg')}>
-          </Image>
-        </View>
-
-        <View style={styles.postsview}>
-          <Image style={styles.postimage}
-            source={require('../../images/pic3.jpg')}>
-          </Image>
-          <Image style={styles.postimage}
-            source={require('../../images/pic4.jpg')}>
+            source={require('../images/pic2.jpg')}>
           </Image>
         </View>
 
         <View style={styles.postsview}>
           <Image style={styles.postimage}
-            source={require('../../images/pic5.jpg')}>
+            source={require('../images/pic3.jpg')}>
           </Image>
           <Image style={styles.postimage}
-            source={require('../../images/pic6.jpg')}>
+            source={require('../images/pic4.jpg')}>
+          </Image>
+        </View>
+
+        <View style={styles.postsview}>
+          <Image style={styles.postimage}
+            source={require('../images/pic5.jpg')}>
+          </Image>
+          <Image style={styles.postimage}
+            source={require('../images/pic6.jpg')}>
           </Image>
         </View>
 
@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
   },
   container: {
     height: 391,
-    width: 360,
+    width: "100%",
     opacity: 0.9,
     borderBottomLeftRadius: 48,
     borderBottomRightRadius: 48,
@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
   },
   postimage: {
     height:150,
-    width:150,
+    width:"43%",
     borderRadius:20,
     marginTop:20,
     marginLeft:20

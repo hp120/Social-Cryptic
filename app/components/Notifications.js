@@ -14,7 +14,7 @@ export default class Home extends Component {
         {/* Like notification */}
         <View style={styles.notificationview}>
           <Image style={styles.profileimage}
-            source={require('../../images/profile2.jpg')}>
+            source={require('../images/profile2.jpg')}>
           </Image>
           <Text style={styles.nametext}>
             Brooks Leibee liked your post
@@ -24,7 +24,7 @@ export default class Home extends Component {
         {/* Follow notification */}
         <View style={styles.notificationview}>
           <Image style={styles.profileimage}
-            source={require('../../images/post3.jpg')}>
+            source={require('../images/post3.jpg')}>
           </Image>
           <Text style={styles.nametext}>
           Lebron_er started following you
@@ -34,7 +34,7 @@ export default class Home extends Component {
         {/* Comment notification */}
         <View style={styles.notificationview}>
           <Image style={styles.profileimage}
-            source={require('../../images/profile3.jpg')}>
+            source={require('../images/profile3.jpg')}>
           </Image>
           <Text style={styles.nametext}>
           David_xr commented on your post
@@ -44,7 +44,7 @@ export default class Home extends Component {
         {/* Like notification */}
         <View style={styles.notificationview}>
           <Image style={styles.profileimage}
-            source={require('../../images/profile2.jpg')}>
+            source={require('../images/profile2.jpg')}>
           </Image>
           <Text style={styles.nametext}>
             Brooks Leibee liked your post
@@ -54,7 +54,7 @@ export default class Home extends Component {
         {/* Follow notification */}
         <View style={styles.notificationview}>
           <Image style={styles.profileimage}
-            source={require('../../images/post3.jpg')}>
+            source={require('../images/post3.jpg')}>
           </Image>
           <Text style={styles.nametext}>
           Lebron_er started following you
@@ -64,7 +64,7 @@ export default class Home extends Component {
         {/* Comment notification */}
         <View style={styles.notificationview}>
           <Image style={styles.profileimage}
-            source={require('../../images/profile3.jpg')}>
+            source={require('../images/profile3.jpg')}>
           </Image>
           <Text style={styles.nametext}>
           David_xr commented on your post
@@ -74,7 +74,7 @@ export default class Home extends Component {
         {/* Like notification */}
         <View style={styles.notificationview}>
           <Image style={styles.profileimage}
-            source={require('../../images/profile2.jpg')}>
+            source={require('../images/profile2.jpg')}>
           </Image>
           <Text style={styles.nametext}>
             Brooks Leibee liked your post
@@ -84,7 +84,7 @@ export default class Home extends Component {
         {/* Follow notification */}
         <View style={styles.notificationview}>
           <Image style={styles.profileimage}
-            source={require('../../images/post3.jpg')}>
+            source={require('../images/post3.jpg')}>
           </Image>
           <Text style={styles.nametext}>
           Lebron_er started following you
@@ -94,7 +94,7 @@ export default class Home extends Component {
         {/* Comment notification */}
         <View style={styles.notificationview}>
           <Image style={styles.profileimage}
-            source={require('../../images/profile3.jpg')}>
+            source={require('../images/profile3.jpg')}>
           </Image>
           <Text style={styles.nametext}>
           David_xr commented on your post
@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
     marginTop: 30,
     alignSelf: 'center',
     height: 72,
-    width: 325,
+    width: "90%",
     borderRadius: 15,
     flexDirection:'row',
     opacity:0.8
