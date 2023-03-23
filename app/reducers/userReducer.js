@@ -29,6 +29,11 @@ export default function user(state = initialState, action = {}) {
                 loginError: undefined,
                 user: null,
             };
+        case types.SET_USER_SUCCESS:
+            return {
+                ...state,
+                user: action.user,
+            };
         default:
             return state;
     }

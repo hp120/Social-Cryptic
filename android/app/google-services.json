@@ -7,20 +7,12 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:398183321627:android:4798263f0692cfbba268be",
+        "mobilesdk_app_id": "1:398183321627:android:e05ad7fe29197949a268be",
         "android_client_info": {
-          "package_name": "com.socialcrypto"
+          "package_name": "com.socialcryptic"
         }
       },
       "oauth_client": [
-        {
-          "client_id": "398183321627-q6e5ph95fpnm4miq8v7cqclbvlmlh1o9.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.socialcrypto",
-            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
-          }
-        },
         {
           "client_id": "398183321627-rmuj36q1ts4h6cbrns11sve1cdagrju5.apps.googleusercontent.com",
           "client_type": 3

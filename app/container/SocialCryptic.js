@@ -1,12 +1,15 @@
 import React, { Component } from 'react';
+import Permissions from 'react-native-permissions';
 
 // Binding
 import { connect } from 'react-redux';
 import { Map } from 'immutable';
 import { bindActionCreators } from 'redux';
 
+
 import NavRoot from './NavRoot';
 import OnBoardMain from './OnBoardMain';
+import Splash from './Splash';
 
 import * as userActions from '../actions/userActions';
 const actions = [
@@ -17,8 +20,16 @@ class SocalCryptic extends Component {
     constructor(props) {
         super(props);
         this.state = {
+            isLoading: true,
             isLoggedIn: props.user.isLoggedIn
         }
+    }
+
+    componentDidMount() {
+        Permissions.request(Permissions.PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
+        setTimeout(() => {
+            this.setState({ isLoading: false });
+        }, 2200);
     }
 
     UNSAFE_componentWillReceiveProps(props) {
@@ -28,11 +39,15 @@ class SocalCryptic extends Component {
     }
 
     render() {
-        if (this.state.isLoggedIn) {
-            return (<NavRoot {...this.state} />);
-        }
-        else {
-            return (<OnBoardMain {...this.state} />);
+        if (!this.state.isLoading) {
+            if (this.state.isLoggedIn) {
+                return (<NavRoot {...this.state} {...this.props} />);
+            }
+            else {
+                return (<OnBoardMain {...this.state}  {...this.props} />);
+            }
+        } else {
+            return (<Splash {...this.state}  {...this.props} />);
         }
     }
 }
