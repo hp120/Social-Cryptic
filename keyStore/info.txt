@@ -1,0 +1,4 @@
+Keystore Name: release.keystore
+Keystore Password: sc@keystore
+Alias Name: release-alias
+Alias Password: sc@keystore

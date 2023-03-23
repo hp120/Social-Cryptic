@@ -1,9 +1,12 @@
 import React, { Component } from 'react';
 import { View, Image, Text, TextInput, StyleSheet, TouchableOpacity, ScrollView, ImageBackground, Alert, Keyboard } from 'react-native';
 import firestore from '@react-native-firebase/firestore';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import messaging from '@react-native-firebase/messaging';
+import base64 from 'react-native-base64';
 
 import { Colors } from '../../constants/Colors';
-import { Collection } from '../../constants/global';
+import { Collection, LoadingComponenet } from '../../constants/global';
 
 export default class Login extends Component {
     state = {
@@ -14,7 +17,47 @@ export default class Login extends Component {
         passwordError: '',
         passwordFocus: false,
         isValid: false,
+        fbtoken: null,
+        loading: false
     };
+
+    componentDidMount() {
+        this.checkPermission();
+    }
+
+    async checkPermission() {
+        const authStatus = await messaging().hasPermission();
+        const enabled = authStatus === messaging.AuthorizationStatus.AUTHORIZED || authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+        if (enabled) {
+            await this.getToken();
+        } else {
+            this.requestPermission();
+        }
+    }
+
+    async getToken() {
+        let fcmToken = await AsyncStorage.getItem('fcmToken');
+        if (!fcmToken) {
+            fcmToken = await messaging().getToken();
+            if (fcmToken) {
+                await AsyncStorage.setItem('fcmToken', fcmToken);
+            }
+        }
+        this.setState({ fbtoken: fcmToken });
+        console.log(fcmToken);
+    }
+
+    async requestPermission() {
+        try {
+            const authStatus = await messaging().requestPermission();
+            const enabled = authStatus === messaging.AuthorizationStatus.AUTHORIZED || authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+            if (enabled) {
+                await this.getToken();
+            }
+        } catch (error) {
+            console.log('permission rejected');
+        }
+    }
 
     onLoginClick = () => {
         Keyboard.dismiss();
@@ -45,11 +88,12 @@ export default class Login extends Component {
                 usernameError: '',
                 passwordError: '',
             });
-            this.onLogin(username, password);
+            this.onLogin(username, base64.encode(password));
         }
     };
 
     async onLogin(username, password) {
+        this.setState({ loading: true });
         let users = await firestore()
             .collection(Collection.Users)
             .where('username', '==', username)
@@ -57,6 +101,12 @@ export default class Login extends Component {
             .get();
         if (!users.empty) {
             let user = users.docs[0].data();
+            await firestore()
+                .collection(Collection.Users)
+                .doc(user.userid + "")
+                .update({
+                    fbtoken: this.state.fbtoken
+                });
             this.props.actions.userLoginSuccess(user);
         } else {
             Alert.alert("Message", "Invalid username or password!");
@@ -94,12 +144,13 @@ export default class Login extends Component {
                                 uri: 'https://cdn-icons-png.flaticon.com/512/8042/8042420.png',
                             }}></Image>
                         <TextInput
-                            style={styles.input}
+                            style={[styles.input, {}]}
                             placeholder="Username"
                             placeholderTextColor={Colors.grey}
-                            maxLength={10}
+                            value={this.state.username}
+                            maxLength={20}
                             onChangeText={text =>
-                                this.setState({ username: text, usernameError: '' })
+                                this.setState({ username: text.toLowerCase().trim(), usernameError: '' })
                             }
                             onFocus={() => this.setState({ usernameFocus: true })}
                             onBlur={() => this.setState({ usernameFocus: false })}
@@ -155,10 +206,11 @@ export default class Login extends Component {
 
                     <TouchableOpacity onPress={this.onLoginClick}>
                         <View style={styles.touchableview}>
-                            <Text style={styles.touchabletext}>LOGIN</Text>
+                            <Text style={styles.touchabletext}>Login</Text>
                         </View>
                     </TouchableOpacity>
                 </ScrollView>
+                <LoadingComponenet loading={this.state.loading} />
             </ImageBackground>
         );
     }
@@ -214,8 +266,8 @@ const styles = StyleSheet.create({
         tintColor: Colors.white,
     },
     touchableview: {
-        width: '30%',
-        height: 50,
+        paddingHorizontal: 17,
+        paddingVertical: 8,
         marginTop: 40,
         backgroundColor: Colors.button,
         alignSelf: 'center',
@@ -223,7 +275,6 @@ const styles = StyleSheet.create({
         marginBottom: 20,
     },
     touchabletext: {
-        margin: 13,
         fontSize: 20,
         fontWeight: 'bold',
         textAlign: 'center',

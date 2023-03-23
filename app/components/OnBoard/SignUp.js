@@ -1,23 +1,27 @@
 import React, { Component } from 'react';
 import { View, Image, Text, TextInput, StyleSheet, TouchableOpacity, ImageBackground, ScrollView, Alert, Keyboard } from 'react-native';
 import firestore from '@react-native-firebase/firestore';
+import base64 from 'react-native-base64';
+import moment from 'moment';
 
 import { Colors } from '../../constants/Colors';
-import { Collection } from '../../constants/global';
-import moment from 'moment';
+import { Collection, LoadingComponenet } from '../../constants/global';
 
 export default class Signup extends Component {
     state = {
         username: '',
+        name: '',
         email: '',
         password: '',
         usernameError: '',
+        nameError: '',
         usernameFocus: false,
         emailError: '',
         emailFocus: false,
         passwordError: '',
         passwordFocus: false,
         isValid: false,
+        loading: false
     };
 
     onSignUpClick = () => {
@@ -25,16 +29,23 @@ export default class Signup extends Component {
         let isValid = true;
         this.setState({
             usernameError: '',
+            nameError: '',
             emailError: '',
             passwordError: '',
         });
 
-        var username = this.state.username;
-        var email = this.state.email;
-        var password = this.state.password;
+        var username = this.state.username.trim();
+        var name = this.state.name.trim();
+        var email = this.state.email.trim();
+        var password = this.state.password.trim();
 
         if (!username) {
             this.setState({ usernameError: 'Please enter the Username.' });
+            isValid = false;
+        }
+
+        if (!name) {
+            this.setState({ nameError: 'Please enter the Name.' });
             isValid = false;
         }
 
@@ -63,23 +74,41 @@ export default class Signup extends Component {
         if (isValid) {
             this.setState({
                 usernameError: '',
+                nameError: '',
+                emailError: '',
                 passwordError: '',
             });
-            this.onSignUp(username, password, email);
+            this.onSignUp(name, username, password, email);
         }
     };
 
 
-    async onSignUp(username, password, email) {
+    async onSignUp(name, username, password, email) {
         try {
-            let userRes = await firestore()
+            this.setState({ loading: true });
+            const existingUserNameDoc = await firestore()
                 .collection(Collection.Users)
+                .where('username', '==', this.state.username)
+                .countFromServer()
                 .get();
-            let users = Array.prototype.map.call(userRes.docs, function (item) { return { ...item.data() } });
-            if (users.some(x => x.username == username || x.email == email)) {
-                Alert.alert("Message", "Username or Email is already registered by another user!");
+            const uncount = existingUserNameDoc.data().count;
+            if (uncount > 0) {
+                Alert.alert("Message", "Username already exists!");
+                this.setState({ loading: false });
                 return;
             }
+            const existingEmailDoc = await firestore()
+                .collection(Collection.Users)
+                .where('email', '==', this.state.email)
+                .countFromServer()
+                .get();
+            const emcount = existingEmailDoc.data().count;
+            if (emcount > 0) {
+                Alert.alert("Message", "Email already exists!");
+                this.setState({ loading: false });
+                return;
+            }
+
             let createUser = firestore()
                 .collection(Collection.Users)
                 .doc();
@@ -87,8 +116,11 @@ export default class Signup extends Component {
             let newUser = {
                 userid: createUser.id,
                 username,
+                name,
                 email,
-                password,
+                password: base64.encode(password),
+                followers: [],
+                followings: [],
                 createdAt: moment().valueOf().toString()
             }
             await createUser.set(newUser);
@@ -105,7 +137,9 @@ export default class Signup extends Component {
                 ],
                 { cancelable: false }
             );
+            this.setState({ loading: false });
         } catch (error) {
+            this.setState({ loading: false });
             Alert.alert("Message", "Something Wrong!");
         }
     }
@@ -126,6 +160,35 @@ export default class Signup extends Component {
                         style={[
                             styles.subview,
                             {
+                                borderColor: this.state.nameError
+                                    ? Colors.red
+                                    : this.state.usernameFocus
+                                        ? Colors.border
+                                        : Colors.input,
+                            },
+                        ]}>
+                        <Image
+                            style={[styles.imageview]}
+                            source={{ uri: 'https://cdn-icons-png.flaticon.com/512/8042/8042420.png' }}></Image>
+                        <TextInput
+                            style={[styles.input]}
+                            placeholder="Your Name"
+                            placeholderTextColor={Colors.grey}
+                            onChangeText={text =>
+                                this.setState({ name: text.trim(), nameError: '' })
+                            }
+                            onFocus={() => this.setState({ usernameFocus: true })}
+                            onBlur={() => this.setState({ usernameFocus: false })}
+                        />
+                    </View>
+                    {this.state.nameError ? (
+                        <Text style={styles.ErrorMessage}>{this.state.nameError}</Text>
+                    ) : null}
+
+                    <View
+                        style={[
+                            styles.subview,
+                            {
                                 borderColor: this.state.usernameError
                                     ? Colors.red
                                     : this.state.usernameFocus
@@ -141,12 +204,12 @@ export default class Signup extends Component {
                                 uri: 'https://cdn-icons-png.flaticon.com/512/8042/8042420.png',
                             }}></Image>
                         <TextInput
-                            style={styles.input}
+                            style={[styles.input]}
                             placeholder="Username"
                             placeholderTextColor={Colors.grey}
-                            maxLength={10}
+                            maxLength={20}
                             onChangeText={text =>
-                                this.setState({ username: text, usernameError: '' })
+                                this.setState({ username: text.toLowerCase().trim(), usernameError: '' })
                             }
                             onFocus={() => this.setState({ usernameFocus: true })}
                             onBlur={() => this.setState({ usernameFocus: false })}
@@ -209,7 +272,7 @@ export default class Signup extends Component {
                             }}></Image>
                         <TextInput
                             style={styles.input}
-                            placeholder=" Create Password"
+                            placeholder="Create Password"
                             placeholderTextColor={Colors.grey}
                             secureTextEntry={true}
                             onChangeText={text =>
@@ -235,10 +298,11 @@ export default class Signup extends Component {
 
                     <TouchableOpacity onPress={this.onSignUpClick}>
                         <View style={styles.touchableview}>
-                            <Text style={styles.touchabletext}>SIGNUP</Text>
+                            <Text style={styles.touchabletext}>Sign Up</Text>
                         </View>
                     </TouchableOpacity>
                 </ScrollView>
+                <LoadingComponenet loading={this.state.loading} />
             </ImageBackground>
         );
     }
@@ -293,16 +357,15 @@ const styles = StyleSheet.create({
         tintColor: Colors.white,
     },
     touchableview: {
-        width: '30%',
-        height: 50,
-        marginTop: 45,
+        paddingHorizontal: 17,
+        paddingVertical: 8,
+        marginTop: 40,
         backgroundColor: Colors.button,
         alignSelf: 'center',
         borderRadius: 15,
         marginBottom: 20,
     },
     touchabletext: {
-        margin: 13,
         fontSize: 20,
         fontWeight: 'bold',
         textAlign: 'center',
