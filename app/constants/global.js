@@ -21,6 +21,13 @@ export const cloudinaryApiKey = '641786843731638';
 
 export const HelpEmail = 'socialcryptichelp@gmail.com';
 
+export const fontFamily = {
+    HalantBold: 'Halant-Bold',
+    HalantLight: 'Halant-Light',
+    HalantMedium: 'Halant-Medium',
+    HalantRegular: 'Halant-Regular',
+    HalantSemiBold: 'Halant-SemiBold',
+}
 
 export const checkPermission = async () => {
     try {
@@ -143,8 +150,8 @@ export const timeSince = (date) => {
 }
 
 export const fbserverKey = 'AAAAXLWTUBs:APA91bFtChr-vpzzyrXK3OgFBMIZvDM7AC95df4wMdfWsGdYwnZB0ae5xDjeCknWAiY4UMdx0HUy1GEAFHBbodLVRyE6sw6Kzo4q3IEyJ8XVa7ByMRKoMoY0AfK560a_dCq3YmiakARJ';
-export const sendNotification = (payload) => {
-    fetch("https://fcm.googleapis.com/fcm/send", {
+export const sendNotification = async (payload) => {
+    await fetch("https://fcm.googleapis.com/fcm/send", {
         method: 'POST',
         headers: {
             "Content-Type": "application/json",

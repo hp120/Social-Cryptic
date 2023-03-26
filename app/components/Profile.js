@@ -9,7 +9,7 @@ import firestore from '@react-native-firebase/firestore';
 import moment from 'moment';
 
 import { Colors } from '../constants/Colors';
-import { checkPermission, cloudinaryApiKey, cloudinaryApiUrl, cloudinaryCloudName, Collection, LoadingComponenet, W_height, W_width } from '../constants/global';
+import { checkPermission, cloudinaryApiKey, cloudinaryApiUrl, cloudinaryCloudName, Collection, LoadingComponenet, sendNotification, W_height, W_width } from '../constants/global';
 
 export default class Home extends Component {
 	constructor(props) {
@@ -86,22 +86,45 @@ export default class Home extends Component {
 				userid: user.userid,
 				username: user.username,
 				name: user.name,
+				fbtoken: user.fbtoken,
 				totalLikes: likesDocs.data().count,
 			});
 		}
-		const winnerUser = userLikes.sort((a, b) => b.totalLikes - a.totalLikes)[0];
-		console.log("Winner is: " + winnerUser.name + " (" + winnerUser.username + ") with " + winnerUser.totalLikes + " likes.");
+		const winnerUsers = userLikes.sort((a, b) => b.totalLikes - a.totalLikes).filter(u => u.totalLikes > 0).slice(0, 10);
+		let winnerUserList = '';
+		winnerUsers.map((user, index) => {
+			winnerUserList = winnerUserList + (index + 1) + ":- " + user.name + " (" + user.username + ") -> " + user.totalLikes + " likes" + "\n";
+		});
+		this.refs.settings.close();
 		Alert.alert(
-			"Winner name",
-			winnerUser.name + " (" + winnerUser.username + ") with " + winnerUser.totalLikes + " likes.",
+			"Winner names",
+			winnerUserList,
 			[
 				{
-					text: 'Congratulations!',
-					onPress: () => {
-						this.refs.settings.close();
+					text: 'Notify all!',
+					onPress: async () => {
+						for (let index = 0; index < winnerUsers.length; index++) {
+							const user = winnerUsers[index];
+							if (user.fbtoken) {
+								await sendNotification({
+									to: user.fbtoken,
+									notification: {
+										title: "Congratulations! ",
+										body: 'You are in the top 10 winners list in ScocialCryptic compilation.',
+									},
+									priority: 'High'
+								});
+							}
+						}
 					}
-				}
-			]
+				},
+				{
+					text: 'Ok!',
+					onPress: () => {
+					}
+				},
+			],
+			{ cancelable: false }
 		);
 	}
 
@@ -236,7 +259,7 @@ export default class Home extends Component {
 	openSettings = () => {
 		this.refs.settings.open();
 		// // Uncomment the following line if you want to get winner user.
-		// this.getWinnerUser();
+		this.getWinnerUser();
 	}
 
 	render() {
