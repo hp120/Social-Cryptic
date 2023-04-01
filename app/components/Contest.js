@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
-import { View, Image, Text, StyleSheet, ScrollView, TouchableOpacity, Alert, Keyboard, KeyboardAvoidingView } from 'react-native';
+import { View, Image, Text, StyleSheet, ScrollView, TouchableOpacity, Alert, Keyboard, KeyboardAvoidingView, Linking } from 'react-native';
 import { TextInput } from 'react-native-gesture-handler';
+import Icon from 'react-native-vector-icons/Feather';
 import base64 from 'react-native-base64';
 import { Colors } from '../constants/Colors';
 import { Collection, LoadingComponenet, W_width } from '../constants/global';
@@ -93,6 +94,16 @@ export default class Contest extends Component {
                             </TouchableOpacity>
                         </View>
                     }
+                    <View style={{ flexDirection: 'row', marginTop: 10, justifyContent: 'center' }}>
+                        <Icon name={'info'} size={19} color={Colors.button} style={{ marginRight: 2 }} />
+                        <Text onPress={() => { Linking.openURL('https://morioh.com/p/d75211fd5908') }} style={{ color: Colors.white, fontSize: 16 }}>How can you get your crypto address?</Text>
+                    </View>
+                    <View style={{ justifyContent: 'center', flexDirection: 'row', marginTop: 5 }}>
+                        <Text style={{ fontSize: 12, color: Colors.white, }}>
+                            Click above text to get Step-by-Step guide
+                        </Text>
+                    </View>
+
                 </ScrollView>
                 <LoadingComponenet loading={this.state.loading} />
             </KeyboardAvoidingView>
@@ -114,7 +125,8 @@ const styles = StyleSheet.create({
     cryptoText: {
         fontSize: 15,
         fontWeight: 'bold',
-        color: Colors.white
+        color: Colors.white,
+        marginHorizontal: 5,
     },
     contestview: {
         marginTop: 20,
@@ -122,7 +134,7 @@ const styles = StyleSheet.create({
         width: W_width
     },
     contestimage: {
-        height: 222,
+        height: 190,
         width: W_width - 60
     },
     containerview: {

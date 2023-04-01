@@ -121,6 +121,16 @@ export default class Home extends Component {
 				{
 					text: 'Ok!',
 					onPress: () => {
+						Alert.alert(
+							'Claim Rewards',
+							'Claim your rewards by clicking "Claim" and your rewards will be in your wallet within 24 hours!',
+							[
+							  {text: 'Claim'}
+							],
+							{ 
+								cancelable: true 
+							  }
+							);
 					}
 				},
 			],
@@ -259,7 +269,7 @@ export default class Home extends Component {
 	openSettings = () => {
 		this.refs.settings.open();
 		// // Uncomment the following line if you want to get winner user.
-		this.getWinnerUser();
+		// this.getWinnerUser();
 	}
 
 	render() {

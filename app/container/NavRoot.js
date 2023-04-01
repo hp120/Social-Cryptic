@@ -4,6 +4,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/Ionicons';
 import FIcon from 'react-native-vector-icons/Feather';
+import AIcon from 'react-native-vector-icons/AntDesign';
 import * as ImagePicker from 'react-native-image-picker';
 import firestore from '@react-native-firebase/firestore';
 import messaging from '@react-native-firebase/messaging';
@@ -149,12 +150,16 @@ class TabNavigator extends React.Component {
                         headerShown: false,
                         tabBarShowLabel: false,
                         tabBarActiveBackgroundColor: '#0E001D',
-                        tabBarInactiveBackgroundColor: '#0E001D'
+                        tabBarInactiveBackgroundColor: '#0E001D',
+                        
+                        tabBarStyle: {
+                            borderTopWidth: 0
+                        }
                     }}
                 >
                     <Tab.Screen name="Home" children={(props) => <Home {...props} {...this.state}{...this.props} />}
                         options={{
-                            tabBarIcon: ({ focused, color, size }) => <Icon name={'home'} size={25} color={focused ? Colors.border : 'rgba(128, 128, 128, 0.3)'} />,
+                            tabBarIcon: ({ focused, color, size }) => <AIcon name={'home'} size={25} color={focused ? Colors.border : 'rgba(128, 128, 128, 0.3)'} />,
                         }}
                     />
                     <Tab.Screen name="Cryptic" children={(props) => <Contest {...props} {...this.state} {...this.props} />}
